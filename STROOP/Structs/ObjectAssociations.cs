@@ -99,7 +99,8 @@ namespace STROOP.Structs
             nullAssociation = new ObjectBehaviorAssociation()
             {
                 Criteria = new BehaviorCriteria(),
-                Image = DefaultImage,
+                // DefaultImage is assigned later by the config loader; read it lazily (it was null here, which crashed the object tab on unknown behaviors)
+                Image = new Lazy<Image>(() => DefaultImage.Value),
                 Name = "null",
                 TransparentImage = _transparentDefaultImage
             };
