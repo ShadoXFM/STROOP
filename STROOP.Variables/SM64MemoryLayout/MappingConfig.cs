@@ -36,13 +36,13 @@ public static class MappingConfig
         foreach (string line in lines)
         {
             // splits by whitespace, see the #Remarks section of https://learn.microsoft.com/en-us/dotnet/api/system.string.split?view=net-8.0
-            string[] parts = line.Split(null);
+            string[] parts = line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
 
             if (parts.Length != 2) continue;
             string part1 = parts[0];
             string part2 = parts[1];
             if (!part1.StartsWith("0x00000000")) continue;
-            string addressString = "0x" + part1.Substring(10);
+            string addressString = part1.Substring(10);
             uint address = uint.Parse(addressString, NumberStyles.HexNumber);
             dictionary[address] = part2;
         }
